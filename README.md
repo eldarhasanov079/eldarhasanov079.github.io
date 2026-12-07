@@ -24,14 +24,14 @@ GitHub Actions builds pull requests and deploys successful builds from `main` to
 | Homepage introduction, photo, interests, and featured essay | `src/pages/index.astro` |
 | Navigation, contact email, and profile links | `src/data/site.js` |
 | Writing list | `src/data/writing.js` |
-| Clusy, research, biography, and favorites | `src/pages/clusy.md`, `research.md`, `beyond.md`, `beyond-beyond.md` |
+| Fluid, research, biography, and favorites | `src/pages/fluid.md`, `research.md`, `beyond.md`, `beyond-beyond.md` |
 | Education, jobs, and awards | `src/data/cv.js` |
 | Publication details shared by the CV and Publications | `src/data/publications.js` |
 | Photos | `public/photos/` |
 | Type, color, spacing, and mobile layout | `src/styles/site.css` |
 | Shared page structure and metadata | `src/layouts/Page.astro` |
 
-To add an article, copy one object in `src/data/writing.js`. Set its title, original publication date (`YYYY-MM-DD`), and primary link (`href`). The summary (`note`) and second reading link (`clusy`) are optional. The writing page sorts entries by date.
+To add an article, copy one object in `src/data/writing.js`. Set its title, original publication date (`YYYY-MM-DD`), and primary link (`href`). The summary (`note`) and blog archive link (`blog`) are optional. The writing page sorts entries by date.
 
 To add a text page, copy a Markdown page in `src/pages/`, change its title and description, and add its URL to `navigation` in `src/data/site.js`. The filename becomes the URL. The existing Offprint page URLs are retained so old bookmarks still work.
 

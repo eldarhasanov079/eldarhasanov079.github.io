@@ -1,14 +1,20 @@
 // Used by Publications and the CV. Give each author their affiliation on that paper.
 export const publications = [
   {
-    title: 'SOMA: Transactional Migration of Live Python Sessions across Heterogeneous Runtimes (Industry Track)',
+    title: 'SOMA: Transactional Migration of Live Python Sessions Across Heterogeneous Runtimes',
     authors: [
-      { name: 'Eldar Hasanov', affiliation: 'Clusy' },
-      { name: 'Ju Lin', affiliation: 'Clusy' },
-      { name: 'Mohamed Fouzil Ali Syed Ali', affiliation: 'Clusy' },
+      { name: 'Eldar Hasanov', affiliation: 'Fluid' },
+      { name: 'Ju Lin', affiliation: 'Fluid' },
+      { name: 'Mohamed Fouzil Ali Syed Ali', affiliation: 'Fluid' },
     ],
     venue: '27th ACM International Middleware Conference (Middleware 2026)',
-    links: [{ label: 'Conference', href: 'https://middleware-conf.github.io/2026/' }],
+    detail: 'Industry Track',
+    authorNote: 'We all contributed equally. The paper lists our affiliation as Clusy Inc., Fluid’s original name.',
+    links: [
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2611.35142' },
+      { label: 'Code and experiments', href: 'https://github.com/clusy-io/soma' },
+      { label: 'Conference program', href: 'https://middleware-conf.github.io/2026/program/full-program/' },
+    ],
   },
   {
     title: 'CheckWork: Enabling Trace-Driven Analysis of Checkpointing Overhead in Distributed ML Training',

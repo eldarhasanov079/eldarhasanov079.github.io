@@ -1,10 +1,10 @@
 ---
 layout: ../layouts/Page.astro
-title: Clusy Inc.
-description: How a hackathon notebook grew into Clusy, and why we built Fluid to move running Python jobs between clouds.
+title: Fluid
+description: How we started as Clusy Inc., and why we built Fluid to move running Python jobs between GPUs and clouds.
 ---
 
-I co-founded [Clusy Inc.](https://www.clusy.io/) with [Ju Lin](https://julin.org/) and [Fouzil Ali](https://www.linkedin.com/in/fouzilali) as CTO. We met during our master's degrees at [Imperial College](https://www.imperial.ac.uk/), and have been building together ever since. We started in London and eventually moved to San Francisco after getting invited by [Founders, Inc.](https://f.inc/).
+I co-founded [Fluid](https://fluid.sh/) with [Ju Lin](https://julin.org/) and [Fouzil Ali](https://www.linkedin.com/in/fouzilali) as CTO. We met during our master's degrees at [Imperial College](https://www.imperial.ac.uk/), and have been building together ever since. We started as Clusy Inc. in London, building a notebook for our own research, and eventually moved to San Francisco after getting invited by [Founders, Inc.](https://f.inc/). Fluid is part of [Y Combinator’s Winter 2027 batch (YC W27)](https://www.ycombinator.com/companies/fluid).
 
 We are building around an idea of [workload portability](https://www.clusy.io/blog/towards-fluid-compute) - how do we decouple the idea of a runtime from the underlying hardware?
 
@@ -18,15 +18,15 @@ The [demand for compute to train AI models](https://epoch.ai/publications/traini
 
 ## Fluid
 
-[Fluid](https://fluid.clusy.io/) is the training platform we are building around that idea. We chose a bring-your-own-cloud (BYOC) model because most companies already have cloud accounts, credits and machines of their own. A team [connects the cloud accounts it wants to use](https://portal.clusy.io/docs/connect-compute) and submits its Python training script. Fluid compares machines that can run it, whether it needs a single GPU or several GPUs on one machine for a [distributed PyTorch run](https://docs.pytorch.org/docs/stable/elastic/run.html). The team chooses where to start and pays its provider directly at its existing rates.
+[Fluid](https://fluid.sh/) is the runtime we are building around that idea. A team can submit its Python training script and run it on Fluid Compute, where we pool spare GPUs across clouds and bill by the minute. Teams that already have cloud accounts, credits and machines of their own can [connect them to Fluid](https://fluid.sh/docs/connect-compute) and keep paying their providers at their existing rates. When their own capacity runs short, a job can move onto ours.
 
-Say we have been training a model for six hours when a cheaper GPU becomes available on another cloud. Fluid captures the state of the running program at the application level, down to our place in the training loop. We can take that state to a compatible GPU and use it for the next six hours. We wrote up [one job we moved from AWS to Lambda and back](https://fluid.clusy.io/cases#tour), with its arrays and its place in the loop intact. The choice of where to run the program becomes something we can revisit while it is running. Over time, we want companies to be able to grow the amount of training they do faster than they grow their infrastructure budgets or their demand for power.
+Say we have been training a model for six hours when a cheaper GPU becomes available on another cloud. Fluid captures the state of the running program at the application level, down to our place in the training loop. We can take that state to a compatible GPU and use it for the next six hours. The same mechanism lets a [team running its own GPU fleet](https://fluid.sh/enterprise) move jobs off a machine that needs maintenance, or bring smaller jobs together to free a whole node for a larger run.
 
 ## SOMA
 
 Fluid is based on our Session-Oriented Migration Abstraction (SOMA), a system we built to move live Python sessions between runtimes. As far as we know, it is the first system that can move a session across operating systems, CPU architectures and GPU models.
 
-Our paper on SOMA was accepted to the [industry track at ACM Middleware 2026](https://middleware-conf.github.io/2026/program/full-program/). The [code and experiments](https://github.com/clusy-io/soma) are public.
+Our [paper on SOMA](https://arxiv.org/abs/2611.35142) was accepted to the [industry track at ACM Middleware 2026](https://middleware-conf.github.io/2026/program/full-program/). The [code and experiments](https://github.com/clusy-io/soma) are public.
 
 ## The notebook
 
@@ -44,26 +44,26 @@ We submitted an application to Founders, Inc. and a couple days later got an inv
 
 After graduating the same month, we moved to SF and since then are building out of our workspace on the [Founders, Inc. campus at Fort Mason](https://f.inc/campus) along with all the amazing companies around us.
 
-Our notebook product has reached 15K+ users and we have recently shifted focus towards the infrastructure we built for it, in order to solve a bigger and more ambitious problem - compute underutilization. We approach it from workload portability perspective with Fluid.
+Our notebook product has reached 15K+ users and we have recently shifted focus towards the infrastructure we built for it, in order to solve a bigger and more ambitious problem - compute underutilization. We first called the standalone runtime Portal. Today both the runtime and the company are called Fluid.
 
 <figure class="snapshot">
-  <a href="/photos/founders.webp"><img src="/photos/founders.webp" width="1100" height="704" alt="Three instant-film portraits of the Clusy founders connected by red beads on a wooden table" /></a>
+  <a href="/photos/founders.webp"><img src="/photos/founders.webp" width="1100" height="704" alt="Three instant-film portraits of the Fluid founders connected by red beads on a wooden table" /></a>
   <figcaption>Fouzil (CPO), Ju (CEO), and me (CTO).</figcaption>
 </figure>
 
 ## Internal Tools
 
-A few things we built for Clusy are now open source.
+A few things we built for Fluid are now open source.
 
-- **[Clusy Meet](https://github.com/clusy-io/meet)** — Runs [our booking page](https://www.clusy.io/meet/eldar) and checks our Google and Microsoft calendars to find a time when everyone needed for a call is free. We hate Calendly and Cal.com is just not cool (no disrespect).
+- **[Meet](https://github.com/clusy-io/meet)** — Runs [our booking page](https://www.clusy.io/meet/eldar) and checks our Google and Microsoft calendars to find a time when everyone needed for a call is free. We hate Calendly and Cal.com is just not cool (no disrespect).
 - **[Status Page](https://github.com/clusy-io/status-page)** — Powers [our public status page](https://status.clusy.io/), showing which services are up and when each incident started and ended. You can host your own.
-- **[Clusy Crawler](https://github.com/clusy-io/clusy-crawler)** — Turns web pages and PDFs into Markdown on our own machines without sending the document to a model. On the [181-page Article Extraction Benchmark](https://github.com/clusy-io/clusy-crawler/blob/main/bench/NEUTRAL_BENCHMARK.md), it scored 0.972 F1 against Trafilatura 2.1.0’s 0.958.
+- **[Crawler](https://github.com/clusy-io/clusy-crawler)** — Turns web pages and PDFs into Markdown on our own machines without sending the document to a model. On the [181-page Article Extraction Benchmark](https://github.com/clusy-io/clusy-crawler/blob/main/bench/NEUTRAL_BENCHMARK.md), it scored 0.972 F1 against Trafilatura 2.1.0’s 0.958.
 
 We also built these for our own team.
 
 - **Nailong** — Our personal Slack assistant agent, and sort of an in-house SRE.
 - **Contract editor** — Our own in-house DocuSign that's just more flexible, looks cooler and works more efficiently. If you have a luck of being our customer, you will encounter it.
-- **Clusy Sentinel** — Our internal telemetry and analytics system, which also alerts us when a Clusy service goes down. As a CTO, I am often on call and this is probably my least favorite internal tool.
+- **Sentinel** — Our internal telemetry and analytics system, which also alerts us when a Fluid service goes down. As a CTO, I am often on call and this is probably my least favorite internal tool.
 - **Fluid test bench** — Runs the same job twice, once uninterrupted and once with a move from AWS to Modal. We compare the results to check that the job picked up where it left off.
 - **Notebook regression suite** — Runs a cell, forks a notebook or restores a sandbox against the live stack, then checks the saved state and the trace across services.
 - **Social CLI** — Tool that lets us manage and post same content across different social media platforms.
@@ -72,7 +72,7 @@ We also built these for our own team.
 
 ## Shoulders of Giants
 
-As we build Clusy, we try to learn from the companies we admire.
+As we build Fluid, we try to learn from the companies we admire.
 
 We look to [Stripe](https://stripe.com/careers/compatibility) for its customer obsession and craftsmanship. This website takes its design inspiration from the personal site of Stripe co-founder [Patrick Collison](https://patrickcollison.com/about). We admire the care Google puts into [its internal tools](https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/) and try to bring the same care to [our own](#internal-tools). We also learn from [NVIDIA](https://www.nvidia.com/en-us/data-center/) and its approach to building infrastructure from first principles.
 

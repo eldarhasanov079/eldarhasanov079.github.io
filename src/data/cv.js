@@ -11,8 +11,8 @@ export const education = [
 
 export const experience = [
   {
-    period: '2025–present', role: 'Co-founder and CTO', org: 'Clusy Inc.', href: '/clusy/', location: 'San Francisco, CA',
-    detail: 'Building Clusy Notebook and Fluid, our runtime for moving Python jobs between machines and clouds.',
+    period: '2025–present', role: 'Co-founder and CTO', org: 'Fluid', href: '/fluid/', location: 'San Francisco, CA',
+    detail: 'Building Fluid’s runtime for moving Python training jobs between GPUs and clouds, including resuming a run when a provider reclaims a spot instance.',
   },
   {
     period: 'From 2025', role: 'Postgraduate Researcher', org: 'Imperial College London', href: '/research/', location: 'London, UK',

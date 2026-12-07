@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: Research
-description: Research on distributed training, fault tolerance, agent execution, and computer science education.
+description: Research on distributed training, live Python migration, agent execution, and computer science education.
 ---
 
 ## Networks for training large models
@@ -15,11 +15,11 @@ A related question was how much training time goes into saving checkpoints. Our 
   <figcaption>Presenting CheckWork at APNet 2026, Singapore.</figcaption>
 </figure>
 
-Compute should get cheaper in two ways. Engineers can build better chips, and the rest of us can get more useful work out of every chip they build. [Fluid](/clusy/#fluid) is our bet on the second.
+At [Fluid](/fluid/) I study what a training job has to take with it when it changes machines. Suppose we restore a model parameter with exactly the right value, but its optimizer still points to the old object. The weights look right until the next training step updates the wrong copy. In one test we moved a training session between T4 containers five times and compared all 150 loss values with an uninterrupted run. They matched bit for bit. [SOMA paper](https://arxiv.org/abs/2611.35142).
 
 ## Execution environments for agents
 
-At [Clusy](/clusy/) I work on distributed execution environments for agents. In a notebook, cells can run out of order and their state sticks around. If an agent wants to try five variants of an experiment, how much of the work can those variants share? That question led us to kernel snapshots and branching. I wrote about it in [Data Science As a Search Problem](https://www.clusy.io/blog/data-science-as-a-search-problem).
+Our first product was a notebook for computational research. We wanted an agent to try five variants of an experiment after doing the expensive setup once. We made it possible to branch a running kernel after any cell, so each variant could start with the same data already in memory. I wrote about that design in [Data Science as a Search Problem](https://www.clusy.io/blog/data-science-as-a-search-problem).
 
 <h2 id="teaching">Tools for teaching computer science</h2>
 

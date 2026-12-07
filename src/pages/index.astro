@@ -10,21 +10,21 @@ import { name, profiles, email, call } from '../data/site.js';
   </figure>
 
   <p>I’m Eldar. I grew up in <a href="/beyond/#baku">Baku</a> and now split my time between San Francisco and London.
-    I’m the co-founder and CTO of <a href="/clusy/">Clusy</a>. We’re building
-    <a href="https://portal.clusy.io/">Fluid</a> so companies can grow their use of AI faster than they grow their infrastructure budgets and energy needs.</p>
+    I’m a co-founder and the CTO of <a href="/fluid/">Fluid</a> <a href="https://www.ycombinator.com/companies/fluid">[YC W27]</a>.
+    We want to build a world where compute is an abundant, interchangeable resource, and where making better use of the hardware we already have gives more people and companies the means to build intelligence they own.</p>
 
   <p>I studied computer science at <a href="https://eecs.berkeley.edu/">UC Berkeley</a>
     and completed my MSc at <a href="https://www.imperial.ac.uk/">Imperial College London</a>.
     I worked with <a href="https://marioskogias.github.io/">Marios Kogias</a> and
-    <a href="https://research.nvidia.com/">NVIDIA Research</a> on the networks that connect GPUs during training.</p>
+    <a href="https://research.nvidia.com/">NVIDIA Research</a> on the large-scale distributed systems behind language model training.</p>
 
-  <p>You can reach me at <a href={`mailto:${email}`}>{email}</a> or <a href={call}>book a call</a>.</p>
+  <p>You can <a href={`mailto:${email}`}>email me</a> or <a href={call}>book a call</a>.</p>
 
   <h2>Things I work on</h2>
   <ul>
-    <li><strong>Portable computation.</strong> What does a program need to take with it when it moves? At Clusy we’ve moved a running Python loop from AWS to Lambda and back. The arrays and the loop counter came along. <a href="https://portal.clusy.io/cases">How the run went</a>.</li>
-    <li><strong>Tools for experiments.</strong> In <a href="https://www.clusy.io/notebook">Clusy Notebook</a>, you can branch from a cell and try three ideas on separate kernels. I’m interested in how much more ground a researcher and an agent can cover that way.</li>
-    <li><strong>Computer science education.</strong> At Berkeley I helped build <a href="/research/#teaching">GradeView and two graph assessment tools</a>. They grew out of teaching data structures and seeing how long students waited for feedback on a hand-drawn graph.</li>
+    <li><strong>State representation.</strong> If I send you a Git commit, you can build on the exact version of the code I used. I want to do the same with a running program. How do we capture what it has computed and where it left off in a form someone else can inspect, share, or branch from?</li>
+    <li><strong>Live migration.</strong> Once we can describe that state independently of the machine that produced it, another machine can take over. I’m interested in what it would take for a computation to outlive a generation of hardware, changing chips or cloud providers along the way. That’s the question behind our work on <a href="/fluid/#soma">SOMA</a>.</li>
+    <li><strong>Underutilized capacity.</strong> The world invested <a href="https://www.iea.org/reports/energy-and-ai/executive-summary">half a trillion dollars in data centres in 2024</a>. Even hyperscale facilities with optimised workloads can average <a href="https://iea.blob.core.windows.net/assets/40a4db21-2225-42f0-8a07-addcc2ea86b3/EnergyandAI.pdf#page=54">around 50% utilisation</a>. Before we build another data centre, I’d like to know what a small team could afford to train if its work could follow spare capacity around the world.</li>
   </ul>
 
   <h2>Writing</h2>

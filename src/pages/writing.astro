@@ -6,14 +6,14 @@ const formatDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'nume
 const newestFirst = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 ---
 <Page title="Writing" description="Essays by Eldar Hasanov on portable computing, notebooks, and how agents do science.">
-  <p>Essays on portable computing and the tools we use to do research. I publish them on <a href={`${profiles.x}/articles`}>X</a> and the <a href="https://www.clusy.io/blog">Clusy blog</a>.</p>
+  <p>I write about what a program carries between machines and how researchers use notebooks to explore an idea. These essays are on <a href={`${profiles.x}/articles`}>X</a> and in <a href="https://www.clusy.io/blog">our blog archive</a>.</p>
   <ul class="listing">
     {newestFirst.map(article => (
       <li>
         <time class="writing-date" datetime={article.date}>{formatDate.format(new Date(article.date))}</time>
         <h2><a href={article.href}>{article.title}</a></h2>
         {article.note && <p>{article.note}</p>}
-        {article.clusy && <a class="edition" href={article.clusy} aria-label={`Read ${article.title} on Clusy`}>Read on Clusy</a>}
+        {article.blog && <a class="edition" href={article.blog} aria-label={`Read ${article.title} in the blog archive`}>Read in the blog archive</a>}
       </li>
     ))}
   </ul>

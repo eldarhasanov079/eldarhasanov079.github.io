@@ -31,7 +31,7 @@ Alongside the [PrairieLearn graph assessments](https://github.com/eldarhasanov07
 
 ## Hackathons
 
-I’ve competed in more than fifteen hackathons, including CalHacks, TreeHacks, and SFHacks, and kept going after moving to London. [Clusy](/clusy/) started at one. Our projects placed first at IDDA Hackathon 2 and CulTech, won a technical execution award at Imperial, and finished in the top five of 155 teams at the UK Agentic AI Hackathon. I also placed third in both the Netcraft and Verno Labs security challenges. The [CV](/curriculum-vitae/#awards) has the projects and awards.
+I’ve competed in more than fifteen hackathons, including CalHacks, TreeHacks, and SFHacks, and kept going after moving to London. At one of those London hackathons, Ju Lin and I built the first version of the notebook that grew into [Fluid](/fluid/). Our projects placed first at IDDA Hackathon 2 and CulTech, won a technical execution award at Imperial, and finished in the top five of 155 teams at the UK Agentic AI Hackathon. I also placed third in both the Netcraft and Verno Labs security challenges. The [CV](/curriculum-vitae/#awards) has the projects and awards.
 
 <figure class="snapshot">
   <a href="/photos/starlabs.webp"><img src="/photos/starlabs.webp" width="1100" height="734" loading="lazy" alt="Team StarLabs receiving a large novelty cheque on stage" /></a>

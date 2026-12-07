@@ -1,11 +1,11 @@
 export const name = 'Eldar Hasanov';
-export const email = 'eldar@clusy.io';
-export const description = 'Eldar Hasanov on distributed systems, computational research, and building Clusy.';
+export const email = 'eldar@fluid.sh';
+export const description = 'Eldar Hasanov, co-founder and CTO of Fluid, on distributed systems, portable GPU workloads, and tools for research.';
 
 export const navigation = [
   { label: 'About', href: '/' },
   { label: 'Writing', href: '/writing/' },
-  { label: 'Clusy', href: '/clusy/' },
+  { label: 'Fluid', href: '/fluid/' },
   { label: 'Research', href: '/research/' },
   { label: 'Publications', href: '/publication/' },
   { label: 'CV', href: '/curriculum-vitae/' },
